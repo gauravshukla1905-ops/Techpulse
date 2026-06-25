@@ -1,0 +1,1133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechPulse — AI & Tech News</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0a0f;
+      --bg2: #111118;
+      --bg3: #1a1a24;
+      --border: #ffffff12;
+      --border2: #ffffff20;
+      --text: #e8e8f0;
+      --text2: #9898b0;
+      --text3: #5a5a72;
+      --accent: #7c6bff;
+      --accent2: #a855f7;
+      --accent-glow: #7c6bff30;
+      --green: #22d3a0;
+      --orange: #f97316;
+      --red: #ef4444;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 15px;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── SCROLLBAR ── */
+    ::-webkit-scrollbar { width: 4px; }
+    ::-webkit-scrollbar-track { background: var(--bg); }
+    ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 2px; }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: #0a0a0fcc;
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+    }
+
+    .nav-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      color: var(--text);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .logo-dot {
+      width: 8px;
+      height: 8px;
+      background: var(--accent);
+      border-radius: 50%;
+      box-shadow: 0 0 8px var(--accent);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.6; transform: scale(0.8); }
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--text2);
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover { color: var(--text); }
+
+    .nav-cta {
+      background: var(--accent);
+      color: #fff !important;
+      padding: 7px 16px;
+      border-radius: 6px;
+      font-size: 13px !important;
+      transition: opacity 0.2s !important;
+    }
+
+    .nav-cta:hover { opacity: 0.85; }
+
+    /* ── HERO ── */
+    .hero {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 80px 24px 60px;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--accent-glow);
+      border: 1px solid #7c6bff40;
+      color: #a899ff;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      padding: 5px 12px;
+      border-radius: 20px;
+      margin-bottom: 24px;
+      letter-spacing: 0.05em;
+    }
+
+    .hero-badge span { color: var(--green); }
+
+    .hero h1 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: clamp(36px, 6vw, 68px);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      max-width: 800px;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 .grad {
+      background: linear-gradient(135deg, #7c6bff, #a855f7, #ec4899);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .hero-sub {
+      color: var(--text2);
+      font-size: 17px;
+      max-width: 520px;
+      margin-bottom: 36px;
+      line-height: 1.7;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 600;
+      text-decoration: none;
+      transition: transform 0.15s, box-shadow 0.15s;
+      box-shadow: 0 0 20px var(--accent-glow);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 24px #7c6bff50;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text2);
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      border: 1px solid var(--border2);
+      transition: border-color 0.2s, color 0.2s;
+    }
+
+    .btn-ghost:hover { border-color: var(--accent); color: var(--text); }
+
+    /* ── TICKER ── */
+    .ticker-wrap {
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--bg2);
+      overflow: hidden;
+      padding: 10px 0;
+    }
+
+    .ticker {
+      display: flex;
+      gap: 48px;
+      animation: ticker 30s linear infinite;
+      white-space: nowrap;
+    }
+
+    @keyframes ticker {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .ticker-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text3);
+      flex-shrink: 0;
+    }
+
+    .ticker-item .tag {
+      color: var(--accent);
+      font-weight: 500;
+    }
+
+    /* ── SECTION ── */
+    .section {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 60px 24px;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 32px;
+    }
+
+    .section-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-title::before {
+      content: '';
+      display: block;
+      width: 3px;
+      height: 20px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+
+    .see-all {
+      font-size: 13px;
+      color: var(--accent);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      transition: gap 0.2s;
+    }
+
+    .see-all:hover { gap: 8px; }
+
+    /* ── FEATURED GRID ── */
+    .featured-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      grid-template-rows: auto auto;
+      gap: 16px;
+    }
+
+    .card-featured {
+      grid-column: 1 / 2;
+      grid-row: 1 / 3;
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+      position: relative;
+    }
+
+    .card-featured:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-img {
+      height: 240px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    .card-img-sm {
+      height: 140px;
+    }
+
+    .card-img-icon {
+      font-size: 64px;
+      opacity: 0.3;
+      filter: grayscale(1);
+    }
+
+    .card-img-icon-sm { font-size: 40px; }
+
+    .card-img-gradient {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 40%, var(--bg2));
+    }
+
+    .card-body {
+      padding: 20px;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card-body-sm { padding: 16px; }
+
+    .card-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      font-family: 'JetBrains Mono', monospace;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 8px;
+      border-radius: 4px;
+      width: fit-content;
+    }
+
+    .tag-ai { background: #7c6bff20; color: var(--accent); }
+    .tag-hardware { background: #f9731620; color: var(--orange); }
+    .tag-security { background: #ef444420; color: var(--red); }
+    .tag-tools { background: #22d3a020; color: var(--green); }
+    .tag-research { background: #a855f720; color: var(--accent2); }
+
+    .card-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+
+    .card-title-sm {
+      font-size: 15px;
+    }
+
+    .card-excerpt {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.6;
+      flex: 1;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 12px;
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .card-meta-dot { color: var(--border2); }
+
+    .card-side {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card-side:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    /* ── ARTICLES GRID ── */
+    .articles-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .card-article {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      text-decoration: none;
+      color: inherit;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      transition: border-color 0.2s, transform 0.2s;
+    }
+
+    .card-article:hover {
+      border-color: var(--accent);
+      transform: translateY(-2px);
+    }
+
+    .card-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--border2);
+      line-height: 1;
+    }
+
+    /* ── NEWSLETTER ── */
+    .newsletter {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 48px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .newsletter::before {
+      content: '';
+      position: absolute;
+      top: -80px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 300px;
+      height: 300px;
+      background: radial-gradient(circle, #7c6bff20, transparent 70%);
+      pointer-events: none;
+    }
+
+    .newsletter h2 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      margin-bottom: 8px;
+    }
+
+    .newsletter p {
+      color: var(--text2);
+      font-size: 15px;
+      margin-bottom: 28px;
+    }
+
+    .newsletter-form {
+      display: flex;
+      gap: 8px;
+      max-width: 420px;
+      margin: 0 auto;
+    }
+
+    .newsletter-input {
+      flex: 1;
+      background: var(--bg3);
+      border: 1px solid var(--border2);
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-size: 14px;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .newsletter-input::placeholder { color: var(--text3); }
+    .newsletter-input:focus { border-color: var(--accent); }
+
+    .newsletter-btn {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      padding: 11px 20px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: 'Inter', sans-serif;
+      transition: opacity 0.2s;
+      white-space: nowrap;
+    }
+
+    .newsletter-btn:hover { opacity: 0.85; }
+
+    /* ── TOPICS ── */
+    .topics-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 12px;
+    }
+
+    .topic-card {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 16px;
+      text-align: center;
+      text-decoration: none;
+      color: var(--text2);
+      font-size: 13px;
+      font-weight: 500;
+      transition: border-color 0.2s, color 0.2s, background 0.2s;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .topic-card:hover {
+      border-color: var(--accent);
+      color: var(--text);
+      background: var(--bg3);
+    }
+
+    .topic-icon { font-size: 22px; }
+
+    /* ── TRENDING SIDEBAR ── */
+    .main-layout {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 24px 60px;
+      display: grid;
+      grid-template-columns: 1fr 320px;
+      gap: 32px;
+    }
+
+    .trending-box {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      position: sticky;
+      top: 80px;
+    }
+
+    .trending-title {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text2);
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      margin-bottom: 16px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .trending-item {
+      display: flex;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+      text-decoration: none;
+      color: inherit;
+      transition: opacity 0.2s;
+    }
+
+    .trending-item:last-child { border-bottom: none; }
+    .trending-item:hover { opacity: 0.75; }
+
+    .trending-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--border2);
+      min-width: 28px;
+      line-height: 1.2;
+    }
+
+    .trending-info { flex: 1; }
+
+    .trending-info h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin-bottom: 4px;
+    }
+
+    .trending-meta {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--text3);
+    }
+
+    /* ── LIST ARTICLES ── */
+    .article-list { display: flex; flex-direction: column; gap: 16px; }
+
+    .article-row {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      display: flex;
+      gap: 16px;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s;
+    }
+
+    .article-row:hover { border-color: var(--accent); }
+
+    .article-row-img {
+      width: 100px;
+      height: 80px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #1a1a2e, #0f3460);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 28px;
+      opacity: 0.7;
+      flex-shrink: 0;
+    }
+
+    .article-row-body { flex: 1; }
+
+    .article-row-body h3 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.4;
+      margin: 6px 0 6px;
+    }
+
+    .article-row-body p {
+      font-size: 13px;
+      color: var(--text2);
+      line-height: 1.5;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg2);
+      padding: 48px 24px 24px;
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 40px;
+      margin-bottom: 40px;
+    }
+
+    .footer-brand p {
+      color: var(--text3);
+      font-size: 13px;
+      line-height: 1.7;
+      margin-top: 12px;
+      max-width: 260px;
+    }
+
+    .footer-col h4 {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--text2);
+      margin-bottom: 14px;
+    }
+
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 8px; }
+
+    .footer-col ul a {
+      text-decoration: none;
+      color: var(--text3);
+      font-size: 13px;
+      transition: color 0.2s;
+    }
+
+    .footer-col ul a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── STATS BAR ── */
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      margin: 48px 0 0;
+    }
+
+    .stat-item {
+      background: var(--bg2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--accent);
+      line-height: 1;
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--text3);
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 900px) {
+      .featured-grid { grid-template-columns: 1fr; }
+      .card-featured { grid-column: auto; grid-row: auto; }
+      .articles-grid { grid-template-columns: 1fr 1fr; }
+      .topics-grid { grid-template-columns: repeat(3, 1fr); }
+      .main-layout { grid-template-columns: 1fr; }
+      .trending-box { position: static; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .hero { padding: 48px 16px 40px; }
+      .section { padding: 40px 16px; }
+      .articles-grid { grid-template-columns: 1fr; }
+      .topics-grid { grid-template-columns: repeat(2, 1fr); }
+      .footer-grid { grid-template-columns: 1fr; }
+      .newsletter { padding: 32px 20px; }
+      .newsletter-form { flex-direction: column; }
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+      .footer-bottom { flex-direction: column; gap: 8px; text-align: center; }
+      .main-layout { padding: 0 16px 40px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, .ticker { animation: none !important; transition: none !important; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="logo">
+      <div class="logo-dot"></div>
+      TechPulse
+    </a>
+    <ul class="nav-links">
+      <li><a href="#">AI</a></li>
+      <li><a href="#">Hardware</a></li>
+      <li><a href="#">Security</a></li>
+      <li><a href="#">Tools</a></li>
+      <li><a href="#">Research</a></li>
+      <li><a href="#newsletter" class="nav-cta">Subscribe</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-badge">
+    <span>●</span> LIVE — 3 new stories today
+  </div>
+  <h1>The <span class="grad">pulse</span> of AI & technology</h1>
+  <p class="hero-sub">Deep analysis, breaking news, and original research from the frontier of artificial intelligence and modern tech.</p>
+  <div class="hero-actions">
+    <a href="#featured" class="btn-primary">Read latest →</a>
+    <a href="#newsletter" class="btn-ghost">Free newsletter</a>
+  </div>
+
+  <div class="stats-bar">
+    <div class="stat-item">
+      <div class="stat-num">48K</div>
+      <div class="stat-label">monthly readers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">12K</div>
+      <div class="stat-label">subscribers</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">500+</div>
+      <div class="stat-label">articles published</div>
+    </div>
+    <div class="stat-item">
+      <div class="stat-num">Daily</div>
+      <div class="stat-label">news updates</div>
+    </div>
+  </div>
+</div>
+
+<!-- TICKER -->
+<div class="ticker-wrap">
+  <div class="ticker">
+    <div class="ticker-item"><span class="tag">AI</span> OpenAI releases GPT-5 with reasoning capabilities</div>
+    <div class="ticker-item"><span class="tag">HARDWARE</span> Apple unveils M4 Ultra chip with 40-core GPU</div>
+    <div class="ticker-item"><span class="tag">SECURITY</span> Critical zero-day found in popular VPN software</div>
+    <div class="ticker-item"><span class="tag">TOOLS</span> GitHub Copilot now supports 40 programming languages</div>
+    <div class="ticker-item"><span class="tag">RESEARCH</span> DeepMind solves protein folding with 99% accuracy</div>
+    <div class="ticker-item"><span class="tag">AI</span> Meta releases open-source Llama 4 model weights</div>
+    <div class="ticker-item"><span class="tag">HARDWARE</span> NVIDIA H200 GPU ships to enterprise customers</div>
+    <!-- duplicate for infinite loop -->
+    <div class="ticker-item"><span class="tag">AI</span> OpenAI releases GPT-5 with reasoning capabilities</div>
+    <div class="ticker-item"><span class="tag">HARDWARE</span> Apple unveils M4 Ultra chip with 40-core GPU</div>
+    <div class="ticker-item"><span class="tag">SECURITY</span> Critical zero-day found in popular VPN software</div>
+    <div class="ticker-item"><span class="tag">TOOLS</span> GitHub Copilot now supports 40 programming languages</div>
+    <div class="ticker-item"><span class="tag">RESEARCH</span> DeepMind solves protein folding with 99% accuracy</div>
+    <div class="ticker-item"><span class="tag">AI</span> Meta releases open-source Llama 4 model weights</div>
+    <div class="ticker-item"><span class="tag">HARDWARE</span> NVIDIA H200 GPU ships to enterprise customers</div>
+  </div>
+</div>
+
+<!-- FEATURED -->
+<div class="section" id="featured">
+  <div class="section-header">
+    <div class="section-title">Featured Stories</div>
+    <a href="#" class="see-all">All stories →</a>
+  </div>
+
+  <div class="featured-grid">
+    <!-- Big card -->
+    <a href="#" class="card-featured">
+      <div class="card-img">
+        <div class="card-img-icon">🤖</div>
+        <div class="card-img-gradient"></div>
+      </div>
+      <div class="card-body">
+        <div class="card-tag tag-ai">AI</div>
+        <div class="card-title">The race to AGI: how the world's biggest labs are rewriting the rules of intelligence</div>
+        <div class="card-excerpt">As OpenAI, Anthropic, Google DeepMind, and xAI push toward artificial general intelligence, the real competition isn't just about capability — it's about who gets to define safety.</div>
+        <div class="card-meta">
+          <span>Rahul Sharma</span>
+          <span class="card-meta-dot">·</span>
+          <span>Jun 24, 2025</span>
+          <span class="card-meta-dot">·</span>
+          <span>8 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Side card 1 -->
+    <a href="#" class="card-side">
+      <div class="card-img card-img-sm">
+        <div class="card-img-icon card-img-icon-sm">💾</div>
+        <div class="card-img-gradient"></div>
+      </div>
+      <div class="card-body card-body-sm">
+        <div class="card-tag tag-hardware">Hardware</div>
+        <div class="card-title card-title-sm">Inside NVIDIA's next-gen Blackwell Ultra architecture</div>
+        <div class="card-meta" style="margin-top:auto;">
+          <span>Priya Nair</span>
+          <span class="card-meta-dot">·</span>
+          <span>5 min read</span>
+        </div>
+      </div>
+    </a>
+
+    <!-- Side card 2 -->
+    <a href="#" class="card-side">
+      <div class="card-img card-img-sm">
+        <div class="card-img-icon card-img-icon-sm">🔐</div>
+        <div class="card-img-gradient"></div>
+      </div>
+      <div class="card-body card-body-sm">
+        <div class="card-tag tag-security">Security</div>
+        <div class="card-title card-title-sm">Prompt injection attacks are now targeting enterprise AI systems at scale</div>
+        <div class="card-meta" style="margin-top:auto;">
+          <span>Aryan Kapoor</span>
+          <span class="card-meta-dot">·</span>
+          <span>6 min read</span>
+        </div>
+      </div>
+    </a>
+  </div>
+</div>
+
+<!-- TOPICS -->
+<div class="section" style="padding-top:0;">
+  <div class="section-header">
+    <div class="section-title">Explore Topics</div>
+  </div>
+  <div class="topics-grid">
+    <a href="#" class="topic-card"><div class="topic-icon">🧠</div>Artificial Intelligence</a>
+    <a href="#" class="topic-card"><div class="topic-icon">💻</div>Hardware</a>
+    <a href="#" class="topic-card"><div class="topic-icon">🔐</div>Security</a>
+    <a href="#" class="topic-card"><div class="topic-icon">🛠️</div>Developer Tools</a>
+    <a href="#" class="topic-card"><div class="topic-icon">🔬</div>Research</a>
+    <a href="#" class="topic-card"><div class="topic-icon">🌐</div>Open Source</a>
+  </div>
+</div>
+
+<!-- NEWSLETTER -->
+<div class="section" style="padding-top:0;" id="newsletter">
+  <div class="newsletter">
+    <h2>Stay ahead of the curve</h2>
+    <p>Get the most important AI & tech stories delivered to your inbox every morning — free, no spam.</p>
+    <div class="newsletter-form">
+      <input class="newsletter-input" type="email" placeholder="you@example.com" />
+      <button class="newsletter-btn">Subscribe →</button>
+    </div>
+  </div>
+</div>
+
+<!-- LATEST + TRENDING -->
+<div class="main-layout">
+  <!-- Article list -->
+  <div>
+    <div class="section-header" style="margin-bottom:20px;">
+      <div class="section-title">Latest Articles</div>
+      <a href="#" class="see-all">All articles →</a>
+    </div>
+    <div class="article-list">
+
+      <a href="#" class="article-row">
+        <div class="article-row-img">⚡</div>
+        <div class="article-row-body">
+          <div class="card-tag tag-tools" style="margin-bottom:6px;">Tools</div>
+          <h3>Claude Code is changing how developers think about AI pair programming</h3>
+          <p>Anthropic's terminal-native coding agent handles entire features autonomously — and it's reshaping how engineers approach their daily work.</p>
+          <div class="card-meta" style="margin-top:8px;">
+            <span>Neha Verma</span>
+            <span class="card-meta-dot">·</span>
+            <span>Jun 23, 2025</span>
+            <span class="card-meta-dot">·</span>
+            <span>5 min</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-img">🧬</div>
+        <div class="article-row-body">
+          <div class="card-tag tag-research" style="margin-bottom:6px;">Research</div>
+          <h3>AlphaFold 3 can now predict DNA, RNA, and protein interactions simultaneously</h3>
+          <p>The latest version of DeepMind's landmark model expands into molecular biology territory that scientists have struggled with for decades.</p>
+          <div class="card-meta" style="margin-top:8px;">
+            <span>Suresh Iyer</span>
+            <span class="card-meta-dot">·</span>
+            <span>Jun 22, 2025</span>
+            <span class="card-meta-dot">·</span>
+            <span>7 min</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-img">📱</div>
+        <div class="article-row-body">
+          <div class="card-tag tag-ai" style="margin-bottom:6px;">AI</div>
+          <h3>On-device AI is finally good enough to replace cloud inference for most tasks</h3>
+          <p>Apple Intelligence, Gemini Nano, and Llama on-device are hitting quality thresholds that make round-trips to the server unnecessary for everyday queries.</p>
+          <div class="card-meta" style="margin-top:8px;">
+            <span>Anita Bose</span>
+            <span class="card-meta-dot">·</span>
+            <span>Jun 21, 2025</span>
+            <span class="card-meta-dot">·</span>
+            <span>6 min</span>
+          </div>
+        </div>
+      </a>
+
+      <a href="#" class="article-row">
+        <div class="article-row-img">🌍</div>
+        <div class="article-row-body">
+          <div class="card-tag tag-security" style="margin-bottom:6px;">Security</div>
+          <h3>Nation-state hackers are using AI to write more convincing phishing campaigns</h3>
+          <p>Security researchers document a 300% increase in AI-generated spear-phishing emails targeting government and enterprise accounts in 2025.</p>
+          <div class="card-meta" style="margin-top:8px;">
+            <span>Vikram Das</span>
+            <span class="card-meta-dot">·</span>
+            <span>Jun 20, 2025</span>
+            <span class="card-meta-dot">·</span>
+            <span>4 min</span>
+          </div>
+        </div>
+      </a>
+
+    </div>
+  </div>
+
+  <!-- Sidebar trending -->
+  <div>
+    <div class="trending-box">
+      <div class="trending-title">🔥 Trending Now</div>
+
+      <a href="#" class="trending-item">
+        <div class="trending-num">01</div>
+        <div class="trending-info">
+          <h4>Sam Altman says GPT-5 is the smartest AI ever built</h4>
+          <div class="trending-meta">12.4K reads · 2h ago</div>
+        </div>
+      </a>
+
+      <a href="#" class="trending-item">
+        <div class="trending-num">02</div>
+        <div class="trending-info">
+          <h4>Google kills Stadia's successor before launch</h4>
+          <div class="trending-meta">9.1K reads · 4h ago</div>
+        </div>
+      </a>
+
+      <a href="#" class="trending-item">
+        <div class="trending-num">03</div>
+        <div class="trending-info">
+          <h4>Mistral releases 70B open-source model with Apache 2.0</h4>
+          <div class="trending-meta">7.8K reads · 6h ago</div>
+        </div>
+      </a>
+
+      <a href="#" class="trending-item">
+        <div class="trending-num">04</div>
+        <div class="trending-info">
+          <h4>Intel's new Lunar Lake chips beat Apple M3 in efficiency tests</h4>
+          <div class="trending-meta">5.5K reads · 8h ago</div>
+        </div>
+      </a>
+
+      <a href="#" class="trending-item">
+        <div class="trending-num">05</div>
+        <div class="trending-info">
+          <h4>EU's AI Act enforcement begins — here's what changes</h4>
+          <div class="trending-meta">4.2K reads · 10h ago</div>
+        </div>
+      </a>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <a href="#" class="logo">
+          <div class="logo-dot"></div>
+          TechPulse
+        </a>
+        <p>Independent journalism covering AI and technology. No VC funding, no corporate agenda — just honest reporting from people who care about getting it right.</p>
+      </div>
+      <div class="footer-col">
+        <h4>Topics</h4>
+        <ul>
+          <li><a href="#">Artificial Intelligence</a></li>
+          <li><a href="#">Hardware</a></li>
+          <li><a href="#">Security</a></li>
+          <li><a href="#">Developer Tools</a></li>
+          <li><a href="#">Research</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Company</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Our Team</a></li>
+          <li><a href="#">Advertise</a></li>
+          <li><a href="#">Contact</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Legal</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Cookie Settings</a></li>
+          <li><a href="#">RSS Feed</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 TechPulse. All rights reserved.</span>
+      <span>Built with ♥ for the tech community</span>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
